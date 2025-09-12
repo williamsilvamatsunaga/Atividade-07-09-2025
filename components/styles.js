@@ -1,4 +1,3 @@
-// styles.js
 import { StyleSheet } from "react-native";
 
 export default StyleSheet.create({
@@ -79,5 +78,11 @@ export default StyleSheet.create({
   },
   scrollContent: {
     padding: 16
-  }
+  },
+
+  completed: {
+    textDecorationLine: 'line-through',
+    color: 'gray',
+  },
+
 });

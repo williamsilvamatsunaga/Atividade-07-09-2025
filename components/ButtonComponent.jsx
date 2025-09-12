@@ -1,15 +1,24 @@
-// ButtonComponent.js
-import React from "react";
-import { View, Button, Alert } from "react-native";
-import styles from "./styles";
+import React from 'react';
+import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 
-export default function ButtonComponent() {
+export default function ButtonComponent({ title, onPress }) {
   return (
-    <View style={styles.container}>
-      <Button
-        title="Mostrar alerta"
-        onPress={() => alert("Alerta", "Botão pressionado")}
-      />
-    </View>
+    <TouchableOpacity style={styles.button} onPress={onPress}>
+      <Text style={styles.text}>{title}</Text>
+    </TouchableOpacity>
   );
 }
+
+const styles = StyleSheet.create({
+  button: {
+    backgroundColor: '#2196F3',
+    paddingVertical: 10,
+    paddingHorizontal: 15,
+    borderRadius: 5,
+    marginLeft: 10,
+  },
+  text: {
+    color: '#fff',
+    fontWeight: 'bold',
+  },
+});

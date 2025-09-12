@@ -1,12 +1,10 @@
-SafeAreaViewComponent// SafeAreaViewComponent.js
-import React from "react";
-import { SafeAreaView, Text } from "react-native";
-import styles from "./styles.js";
+import React from 'react';
+import { SafeAreaView, Text } from 'react-native';
 
-export default function SafeAreaViewComponent() {
+export default function SafeAreaViewComponent({ children, style }) {
   return (
-    <SafeAreaView style={styles.container}>
-      <Text style={styles.texto}>SafeAreaView ativo</Text>
+    <SafeAreaView style={[{ flex: 1 }, style]}>
+      {children ? children : <Text>SafeAreaView ativo</Text>}
     </SafeAreaView>
   );
 }

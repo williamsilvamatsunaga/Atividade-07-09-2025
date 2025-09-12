@@ -1,4 +1,3 @@
-// ModalComponent.js
 import React, { useState } from "react";
 import { View, Text, Modal, Button, TouchableOpacity } from "react-native";
 import styles from "./styles";

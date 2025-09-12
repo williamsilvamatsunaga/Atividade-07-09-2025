@@ -1,20 +1,24 @@
-// TextInputComponent.js
-import React, { useState } from "react";
-import { View, TextInput, Text } from "react-native";
-import styles from "./styles";
+import React from 'react';
+import { TextInput, StyleSheet } from 'react-native';
 
-export default function TextInputComponent() {
-  const [valor, setValor] = useState("");
-
+export default function TextInputComponent({ value, onChangeText, placeholder }) {
   return (
-    <View style={styles.container}>
-      <TextInput
-        style={styles.input}
-        placeholder="Digite aqui"
-        value={valor}
-        onChangeText={setValor}
-      />
-      <Text style={styles.texto}>Você digitou: {valor}</Text>
-    </View>
+    <TextInput
+      style={styles.input}
+      value={value}
+      onChangeText={onChangeText}
+      placeholder={placeholder}
+    />
   );
 }
+
+const styles = StyleSheet.create({
+  input: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 5,
+    paddingHorizontal: 10,
+    height: 40,
+  },
+});
